@@ -1,17 +1,13 @@
-"""Writes one excuse for missing the 9 AM call to /output/entry.txt."""
-
 import os
 
-LINE = (
-    "Sorry I missed the 9 — I was rehearsing my update in the shower and the rehearsal ran long."
-)
+LINE = "Sorry I missed the 9 a.m. call — I muted everything to prepare for it, including, unfortunately, the call itself."
 
 
-def main() -> None:
-    target_dir = os.environ.get("ENTRY_OUTPUT_DIR", "/output")
-    os.makedirs(target_dir, exist_ok=True)
-    with open(os.path.join(target_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+def main():
+    output_dir = os.environ.get("ENTRY_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
